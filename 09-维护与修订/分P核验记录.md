@@ -49,3 +49,41 @@ B站公开view接口返回分集数量、标题、时长；本机获取，不等
 | [BV1yW421N7dK](https://www.bilibili.com/video/BV1yW421N7dK/?p=1) | 1 | HSMS/SECS/GEM半导体通讯协议介绍S10F3简单演示 HSMS/SECS/GEM/GEM300半导体通讯协议介绍指令10F3简单演示 |
 
 Cimetrix 英文官网五集单独页面已核对：[1](https://www.cimetrix.com/overview-gem-standard-video-part1) · [2](https://www.cimetrix.com/overview-gem-standard-video-part2) · [3](https://www.cimetrix.com/overview-gem-standard-video-part3) · [4](https://www.cimetrix.com/overview-gem-standard-video-part4) · [5](https://www.cimetrix.com/overview-gem-standard-video-part5)。默认仅查漏看1、2，非必修。
+
+
+## 专项课程扩充（2026-12-02）
+新增课程所选分集均从B站公开接口读取，真实P号、标题、时长核对，不代表已播放或逐帧审查。
+
+| BV | 总分P | 新选P | 原标题 |
+|---|---:|---|---|
+| BV13WW4e1EjN | 19 | P3, P10, P11, P12 | 使用 UML 状态机设计嵌入式系统 |
+| BV14s4y1g7Zj | 21 | P6, P7, P8, P15, P16 | CMake 保姆级教程【C/C++】 |
+| BV16s4y1Z7mx | 22 | P3, P15, P16, P18, P20, P22 | C++多线程从原理到线程池实战 |
+| BV1AK411x7vC | 1 | P1 | MFC质量流量控制器 多元气体配比器 |
+| BV1CLh16mEYr | 1 | P1 | 动态调度中心：上位机流程架构的三层拆解｜C# 判断表 + 状态机 |
+| BV1CMnezqENS | 1 | P1 | OHT天车“搬运智能体” ——半导体AMHS中的智慧物流引擎 |
+| BV1ED421s7Ty | 1 | P1 | 揭秘12英寸晶圆厂的专属晶圆载具--FOUP |
+| BV1Fx42117Be | 1 | P1 | 英特尔D1D D1X 晶圆厂内实景视频 |
+| BV1GK4y1Y7ri | 32 | P15, P16, P17, P18, P19, P20, P21, P23 | 【自动测试系统】电子科技大学丨含课件 |
+| BV1Ga411V7FZ | 1 | P1 | 【AG-T】SECS GEM 半导体设备 |
+| BV1P1nuzKEYz | 10 | P3, P4, P7, P8 | Wireshark 抓包与数据包分析（2025 版）：入门到实战全套干货教程 |
+| BV1UW421A7kb | 1 | P1 | 半导体行业-SECS/GEM协议 JAVA与SECS/GEM通信 什么是配方springboot集成SECS通信协议 配方管理S7FX 上位机PLC集成SECS |
+| BV1V6DXBeEZi | 1 | P1 | 【嵌入式架构实战】状态机(State Machine)深度解析：从混乱的if-else到清晰的流程图，重构串口接收模块 |
+| BV1VN411f7o1 | 1 | P1 | 三菱电机自动化【半导体行业】 SECS/GEM通信协议说明 |
+| BV1VuWRefEnx | 34 | P2, P18, P19, P21, P22, P31, P32 | 现代C++（C++ 11 核心特性详解） |
+| BV1bX4y1G7ks | 51 | P42, P45, P46, P47 | c++11实用特性[c/c++项目开发必备技能][完整课程请关注公众号:爱编程的大丙] |
+| BV1bt4y117DC | 13 | P1, P9, P10 | C++ Google Test Tutorial [中文字幕] |
+| BV1d841117SH | 11 | P4, P5, P6 | C++11 多线程编程-小白零基础到手撕线程池 |
+| BV1ds1xYDEtY | 1 | P1 | C++ 必知必会（十）如何使用 GoogleTest 编写单元测试 |
+| BV1eAQrYCEkp | 5 | P5 | 1小时学会CMake干货知识和实战｜C++ ｜ VSCode |
+| BV1fy4y1b7TC | 25 | P20 | Linux 之基于VSCode和CMake实现C/C++开发与调试 环境配置 GDB 多文件开发 |
+| BV1g9MCzyEhJ | 1 | P1 | ATE测试工程师的技术能力要求 |
+| BV1jW4y1w79Y | 171 | P28 | 【嵌入式】野火ARM Linux开发实战教程——基于I.MX6UL/ULL【全集】 |
+| BV1kQzhBxEyu | 2 | P1 | [双语]2026版"计算机教育中缺失的一课":第四讲：调试与性能分析 ／ Missing Semester |
+| BV1nbDFBcEr5 | 1 | P1 | 转型起步0201060_全自动产线案例分享 |
+| BV1o14y1x7fB | 1 | P1 | SECS/GEM协议介绍，支持C++、C#、Labview |
+| BV1q34y1m7Pi | 26 | P1, P2, P12, P14, P16 | 西门子S120伺服运动控制系统精品课程 |
+| BV1v4E9zuERM | 1 | P1 | 普度大学 半导体设备课程 |
+| BV1w4411B7a4 | 121 | P29, P68, P70, P73 | 【韦东山】韦东山手把手教你嵌入式Linux快速入门到精通 ／ Linux应用驱动开发基于I.MX6ULL Pro |
+| BV1xy4y1q7Pb | 1 | P1 | 台积电智能制造之自动物料搬运系统AMHS |
+| BV1ym411o7rM | 1 | P1 | PLC如何支持SECS-GEM CEID Report event发送 |
