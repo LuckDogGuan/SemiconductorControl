@@ -11,11 +11,11 @@ with tempfile.TemporaryDirectory() as tmp:
     try:
         for role,path in zip(("host","equipment"),paths):
             with path.open("wb") as log:
-                peers.append(subprocess.Popen([sys.executable,"-u","gem_peer.py",role,"--port",str(port)],stdout=log,stderr=subprocess.STDOUT,env={**os.environ,"PYTHONUTF8":"1"}))
+                peers.append(subprocess.Popen([sys.executable,"-u","gem_peer.py",role,"--port",str(port),"--demo"],stdout=log,stderr=subprocess.STDOUT,env={**os.environ,"PYTHONUTF8":"1"}))
             time.sleep(.7)
-        deadline=time.monotonic()+15
+        deadline=time.monotonic()+25
         while time.monotonic()<deadline:
-            if "S1F1 response:" in paths[0].read_text(encoding="utf-8",errors="replace"):
+            if "GEM demo complete" in paths[0].read_text(encoding="utf-8",errors="replace"):
                 ok=True
                 break
             if any(p.poll() is not None for p in peers): break

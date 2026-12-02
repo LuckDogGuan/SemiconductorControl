@@ -1,34 +1,37 @@
-# 可直接启动的实操环境（V3）
-服务端是教学仿真器；你负责C++客户端、设备状态机、测试和故障定位。不是实际设备SDK，也不是商业SCPI/GEM认证。
-在 PowerShell: `cd D:\VMShare\SemiconductorControl\code\lab`；WSL: `cd /mnt/d/VMShare/SemiconductorControl/code/lab`（以下用 python3，Windows用python）。
-| 实验 | 终端A | 终端B |
+# V4 可运行实验环境（Linux优先）
+提供服务端，不代写学生 C++ 客户端、状态机、测试或RCA。所有本地服务绑定127.0.0.1，非商业协议认证。
+打开根目录 [VS Code图形化入口](../../08-设备与问题排查/VSCode图形调试.md)，WSL终端：
+```bash
+cd /mnt/d/VMShare/SemiconductorControl/code/lab
+python3 smoke_test.py
+python3 pty_smoke.py
+```
+| 实验 | 终端A（或VS Code任务） | 终端B |
 |---|---|---|
-| 先验证环境 | python3 smoke_test.py | 不需要 |
-| 模拟运动 | python3 sim_server.py motion | 自己用C++ TCP连接127.0.0.1:15001 |
-| 模拟仪器 | python3 sim_server.py scpi | C++ TCP连接127.0.0.1:15002 |
-| 异常 | python3 sim_server.py scpi --fault split | 测试分包；另试delay/disconnect |
-| 虚拟串口（仅Linux） | python3 pty_device.py | C++ termios打开打印的/dev/pts/N |
-| 串口自检（Linux） | python3 pty_smoke.py | 不需要 |
-所有端口仅绑定本机127.0.0.1。Ctrl+C停止；同一端口不要启动两个服务。每条命令ASCII+换行，TCP返回以换行结束。
-## 模拟运动（自定义练习协议，不是EtherCAT）
-STATUS?、HOME、MOVE 10、STOP、FAULT LIMIT、RESET。未回零拒绝MOVE，位置范围0–100，0.3秒后到达目标（简化模型），RESET后必须重新回零。FAULT LIMIT模拟限位，不代表真实安全回路。MOVE返回OK表示接受，不表示完成；读STATUS?确认。每次实验重启服务清空状态。
-## 模拟SCPI子集
-*IDN?、MEAS:VOLT?、MEAS:CURR?、SYST:ERR?、*OPC?；*CLS无响应；错误命令进入错误队列，无即时响应。读数固定算法模拟，不是DUT真实电性。以限值做TestPlan；超时标Invalid。--fault delay使响应延迟2秒；--fault split将响应分两次发送（TCP仍可能合并）；--fault disconnect在处理命令后不返回，测试重复动作风险。
-## 真正的HSMS/SECS-II（W05）
-使用 secsgem==0.3.0，不用自定义JSON冒充SECS/GEM。
-Windows PowerShell:
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-gem.txt
-.\.venv\Scripts\python.exe gem_peer.py host
+| 运动 | python3 sim_server.py motion | C++ TCP连接127.0.0.1:15001 |
+| SCPI | python3 sim_server.py scpi | C++ TCP连接127.0.0.1:15002 |
+| 串口 | python3 pty_device.py | 打开打印的/dev/pts/N |
+| 异常 | python3 sim_server.py scpi --fault garbage | 客户端验证非法响应 |
+Ctrl+C停止。ASCII命令+换行，返回以换行结束，异常除外。
+## 运动
+HOME、MOVE 10、STATUS?、STOP、ESTOP、FAULT LIMIT、RESET。MOVE立即返回接受，按匀速模型在默认1秒内插值，可用--duration 3。STOP停止于当前点；ESTOP/限位锁存故障，RESET后须重新回零。多客户端可中途停止。教学状态机，不等于认证急停、电机物理或EtherCAT。
+## SCPI
+*IDN?、MEAS:VOLT?、MEAS:CURR?、SYST:ERR?、*OPC?；*CLS无应答；未知命令进错误队列。虚拟数值，不能冒充真实测量。
+## 故障注入
+none/split/delay/disconnect/timeout/garbage/truncate。split=分段（TCP可能合并），delay=2秒，disconnect=执行后断开，timeout=执行后不回包（连接仍在，空闲读超时10秒），garbage=非法字节+换行，truncate=部分响应后关闭。--fault-once 限首次匹配响应；--fault-command MOVE 只匹配MOVE及参数。例如：
+```bash
+python3 sim_server.py motion --fault timeout --fault-once --fault-command MOVE
 ```
-另开PowerShell同目录：
-```powershell
-.\.venv\Scripts\python.exe gem_peer.py equipment
+超时不等于未执行，先核对状态，禁止盲重试或假设软件回滚能回滚物理动作。后续自己写客户端测试。
+## GEM（W05）
+同一Linux环境，安装一次：
+```bash
+python3 -m venv ~/.venvs/semiconductor-control
+~/.venvs/semiconductor-control/bin/python -m pip install -r requirements-gem.txt
+~/.venvs/semiconductor-control/bin/python gem_smoke.py
 ```
-Host passive, Equipment active, 127.0.0.1:15003；Host看到S1F1 response后退出；Equipment Ctrl+C。可用Wireshark loopback抓包，未装则看DEBUG日志。先对照[0.3.0 handler API](https://secsgem.readthedocs.io/en/latest/gem/handler.html)；扩展[status variable / event](https://secsgem.readthedocs.io/en/v0.3.0/firststeps/gemequipment.html)。若依赖安装失败记录日志，不宣称通过。无需为GEM购买硬件。不要将Windows回环和WSL回环假定为同一网络；两个GEM进程在同一Windows环境运行。
-## 真机（W08）与模拟的边界
-i.MX6ULL只使用现有Linux和安全的GPIO/串口/CAN；先核对板型、系统、串口接线和电压，不刷机。CAN需要驱动支持和收发器；无实物用vcan（需内核支持），命令见[环境](../../08-设备与问题排查/开发环境.md)。不控制真实运动、电源或生产设备。真实EtherCAT需要兼容从站及网卡，现阶段不强制；不把虚拟轴说成EtherCAT实操。
+Host passive、Equipment active，默认15003。可分别启动 `~/.venvs/semiconductor-control/bin/python gem_peer.py host --demo` 与 `~/.venvs/semiconductor-control/bin/python gem_peer.py equipment --demo`；观察Select、S1F13/F14、S1F1/F2、S1F3/F4、S2F41/F42、S5F1/F2、S6F11/F12。参考机台未实现START/STOP业务，实测返回HCACK=4（ACK不代表执行成功）；S6F11固定报告ID=1000、变量ID=1001（静态教学映射，动态订阅S2F33/F35/F37选修）。Host/EAP模拟器不是完整MES。先看真实报文，再完成[HSMS最小解析](hsms_samples.md)与主项目GEM业务映射；完整协议栈不必写。版本固定secsgem 0.3.0。[Host API](https://secsgem.readthedocs.io/en/v0.3.0/reference/gem/hosthandler.html) · [Equipment API](https://secsgem.readthedocs.io/en/v0.3.0/firststeps/gemequipment.html) · [SECS消息](https://secsgem.readthedocs.io/en/v0.3.0/reference/secs/functions.html)。若缺venv按GUI环境文档安装；Windows历史回环报文通过但有WinError 10057，Linux为主。真实重连、长期稳定、标准一致性未验证。
+## 真机边界
+W08只部署已有i.MX6ULL上的安全用户态模块，先核对工具链、接线、电压、现有系统，不刷板。CAN需收发器和驱动；无实物用vcan（若支持）/PTY。真实EtherCAT需要从站/网卡，不强制。禁止连接厂网、危险电源或真实运动。
 
-## 本机已验证（2026-12-02）
-WSL: `python3 smoke_test.py` 与 `python3 pty_smoke.py` 实际通过。Windows 的 `.venv` 已安装 secsgem==0.3.0，无需重复安装。执行 `.\.venv\Scripts\python.exe gem_smoke.py` 可自动启动两个本地进程、观察Select.req/rsp、S1F13/F14和S1F1/F2、清理子进程。实际报文交换通过；Windows secsgem 0.3.0 被动端有 WinError 10057 的监听线程异常，双端仍完成上述报文；长期运行、断线重连及优雅退出未验证。自检会终止自身创建的进程。不要把冒烟通过当作完整协议或长期运行通过。实际安装包用 HsmsSettings 而非部分在线示例中的 Settings。
+本机 WSL 已准备 ~/.venvs/semiconductor-control（用户级环境，不必重新安装），VS Code 任务 GEM self-test 可直接运行。实测完整上述报文；双方同时建立通信出现额外S1F14警告，教学回环不等于标准认证，长期稳定、重连未测。

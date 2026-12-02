@@ -1,0 +1,302 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure: debug",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: debug",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "debug",
+        "--parallel",
+        "2"
+      ],
+      "dependsOn": [
+        "Configure: debug"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Test: debug",
+      "type": "process",
+      "command": "ctest",
+      "args": [
+        "--preset",
+        "debug"
+      ],
+      "dependsOn": [
+        "Build: debug"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Configure: asan",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "asan"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: asan",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "asan",
+        "--parallel",
+        "2"
+      ],
+      "dependsOn": [
+        "Configure: asan"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build"
+    },
+    {
+      "label": "Test: asan",
+      "type": "process",
+      "command": "ctest",
+      "args": [
+        "--preset",
+        "asan"
+      ],
+      "dependsOn": [
+        "Build: asan"
+      ],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Configure: tsan",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "tsan"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: tsan",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "tsan",
+        "--parallel",
+        "2"
+      ],
+      "dependsOn": [
+        "Configure: tsan"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build"
+    },
+    {
+      "label": "Test: tsan",
+      "type": "process",
+      "command": "ctest",
+      "args": [
+        "--preset",
+        "tsan"
+      ],
+      "dependsOn": [
+        "Build: tsan"
+      ],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Configure: release",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "release"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: release",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "release",
+        "--parallel",
+        "2"
+      ],
+      "dependsOn": [
+        "Configure: release"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build"
+    },
+    {
+      "label": "Test: release",
+      "type": "process",
+      "command": "ctest",
+      "args": [
+        "--preset",
+        "release"
+      ],
+      "dependsOn": [
+        "Build: release"
+      ],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Build: debug_crash",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "debug",
+        "--target",
+        "debug_crash"
+      ],
+      "dependsOn": [
+        "Configure: debug"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Build: debug_race",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "tsan",
+        "--target",
+        "debug_race"
+      ],
+      "dependsOn": [
+        "Configure: tsan"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "TSan: race practice",
+      "type": "process",
+      "command": "${workspaceFolder}/build/tsan/code/debug-lab/debug_race",
+      "dependsOn": [
+        "Build: debug_race"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Motion server",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "sim_server.py",
+        "motion"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code/lab"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "SCPI server",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "sim_server.py",
+        "scpi"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code/lab"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Simulator self-test",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "smoke_test.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code/lab"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "PTY self-test",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "pty_smoke.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code/lab"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "GEM self-test",
+      "type": "process",
+      "command": "${env:HOME}/.venvs/semiconductor-control/bin/python",
+      "args": [
+        "gem_smoke.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code/lab"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

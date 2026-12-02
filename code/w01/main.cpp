@@ -1,15 +1,5 @@
-#include <cstdint>
+#include "frame.h"
 #include <iostream>
-#include <vector>
-
-// TODO: exact frame length, magic, payload limit and checksum.
-// On failure leave out unchanged. Implement independently.
-bool parse_frame(const std::vector<std::uint8_t>& input,
-                 std::vector<std::uint8_t>& out) {
-    (void)input;
-    (void)out;
-    return false;
-}
 
 int main() {
     std::vector<std::uint8_t> output;

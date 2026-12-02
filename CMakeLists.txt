@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(SemiconductorControl LANGUAGES CXX)
+set(CMAKE_CXX_EXTENSIONS OFF)
+enable_testing()
+include(cmake/LabOptions.cmake)
+add_subdirectory(code/w01)
+add_subdirectory(code/equipment-sim)
+add_subdirectory(code/debug-lab)

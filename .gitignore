@@ -11,9 +11,16 @@ cmake-build-*/
 /core
 .venv/
 __pycache__/
-.vscode/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/extensions.json
 *.pcap
 *.pcapng
 .env
 
 .local/
+
+core.[0-9]*
+CMakeUserPresets.json

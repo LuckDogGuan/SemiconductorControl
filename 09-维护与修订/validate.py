@@ -3,7 +3,7 @@ import re
 from urllib.parse import unquote
 R=Path(__file__).resolve().parent.parent
 errors=[]
-md=[p for p in R.rglob('*.md') if '.venv' not in p.parts]
+md=[p for p in R.rglob('*.md') if not any(x in p.relative_to(R).parts for x in ('.venv','.local','.git','build'))]
 for f in md:
  for dest in re.findall(r'\]\(([^)]+)\)',f.read_text(encoding='utf-8-sig')):
   if dest.startswith(('https://','http://','#')):continue
