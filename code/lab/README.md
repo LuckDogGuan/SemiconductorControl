@@ -17,6 +17,8 @@ Ctrl+C停止。ASCII命令+换行，返回以换行结束，异常除外。
 HOME、MOVE 10、STATUS?、STOP、ESTOP、FAULT LIMIT、RESET。MOVE立即返回接受，按匀速模型在默认1秒内插值，可用--duration 3。STOP停止于当前点；ESTOP/限位锁存故障，RESET后须重新回零。多客户端可中途停止。教学状态机，不等于认证急停、电机物理或EtherCAT。
 ## SCPI
 *IDN?、MEAS:VOLT?、MEAS:CURR?、SYST:ERR?、*OPC?；*CLS无应答；未知命令进错误队列。虚拟数值，不能冒充真实测量。
+## PTY
+在 VS Code 运行 **PTY self-test**，或从本目录在 WSL 运行 `python3 pty_smoke.py`。接自己写的客户端时，先运行 `python3 pty_device.py`，再打开它打印出的 `/dev/pts/N`。
 ## 故障注入
 none/split/delay/disconnect/timeout/garbage/truncate。split=分段（TCP可能合并），delay=2秒，disconnect=执行后断开，timeout=执行后不回包（连接仍在，空闲读超时10秒），garbage=非法字节+换行，truncate=部分响应后关闭。--fault-once 限首次匹配响应；--fault-command MOVE 只匹配MOVE及参数。例如：
 ```bash
